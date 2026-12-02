@@ -144,7 +144,7 @@ runs:
       if: inputs.cache == 'true'
       uses: actions/cache@v6
       with:
-        path: ${{ runner.temp }}/mcpdev-${{ steps.platform.outputs.platform }}
+        path: ${{ runner.temp }}/mcpdev-${{ steps.version.outputs.version }}-${{ steps.platform.outputs.platform }}
         key: mcpdev-${{ steps.version.outputs.version }}-${{ steps.platform.outputs.platform }}
         restore-keys: |
           mcpdev-${{ steps.version.outputs.version }}-${{ steps.platform.outputs.platform }}
@@ -167,7 +167,7 @@ runs:
 
         install_dir="$RUNNER_TEMP/mcpdev-bin"
         binary_path="$install_dir/$executable_name"
-        cache_path="$RUNNER_TEMP/mcpdev-$platform"
+        cache_path="$RUNNER_TEMP/mcpdev-$version-$platform"
         mkdir -p "$install_dir"
 
         if [[ "${{ inputs.cache }}" == "true" && -f "$cache_path" ]]; then
